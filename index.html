@@ -1,0 +1,681 @@
+<html lang="en" class="scroll-smooth"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ancient Archives | Portfolio</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<script defer="" src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<script>
+tailwind.config = {
+theme: {
+extend: {
+fontFamily: {
+sans: ['Crimson Pro', 'serif'],
+serif: ['Cinzel', 'serif'], // Used for titles
+},
+colors: {
+obsidian: '#050505',
+crimson: '#8B0000',
+blood: '#4a0404',
+gold: '#C2A370', // Burnished gold
+'gold-light': '#E5C998',
+'gold-dark': '#8a6c3c',
+},
+animation: {
+'fog': 'fog 20s ease-in-out infinite alternate',
+'fog-slow': 'fog 30s ease-in-out infinite alternate-reverse',
+'ember': 'ember 3s ease-in-out infinite',
+'pulse-glow': 'pulseGlow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+},
+keyframes: {
+fog: {
+'0%': { transform: 'translate(0, 0) scale(1)', opacity: '0.2' },
+'50%': { transform: 'translate(-20px, -20px) scale(1.1)', opacity: '0.4' },
+'100%': { transform: 'translate(10px, -40px) scale(1.05)', opacity: '0.2' },
+},
+ember: {
+'0%, 100%': { opacity: '1', filter: 'brightness(1)' },
+'50%': { opacity: '0.8', filter: 'brightness(1.5) drop-shadow(0 0 5px #ef4444)' },
+},
+pulseGlow: {
+'0%, 100%': { opacity: '1' },
+'50%': { opacity: '.5' },
+}
+},
+backgroundImage: {
+'stone-texture': "url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPgo8cmVjdCB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjMDUwNTA1Ii8+CjxyZWN0IHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMxMTEiLz4KPC9zdmc+')",
+}
+}
+}
+}
+</script>
+<style>
+/* Custom Scrollbar - Dota Style */
+::-webkit-scrollbar {
+width: 10px;
+}
+::-webkit-scrollbar-track {
+background: #000000;
+border-left: 1px solid #333;
+}
+::-webkit-scrollbar-thumb {
+background: linear-gradient(to bottom, #4a0404, #8B0000);
+border: 1px solid #000;
+border-radius: 0;
+}
+::-webkit-scrollbar-thumb:hover {
+background: #a51818;
+}
+.no-scrollbar::-webkit-scrollbar {
+display: none;
+}
+.no-scrollbar {
+-ms-overflow-style: none;
+scrollbar-width: none;
+}
+/* Burnished Gold Gradient Text */
+.text-gradient-gold {
+background-clip: text;
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-image: linear-gradient(to bottom, #E5C998, #C2A370, #8a6c3c);
+filter: drop-shadow(0 2px 4px rgba(0,0,0,0.8));
+}
+/* Magma/Crimson Gradient Text */
+.text-gradient-crimson {
+background-clip: text;
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-image: linear-gradient(to bottom, #ff4d4d, #8B0000);
+}
+/* Reveal Animation Class - Heavy Stone Slide feel */
+.reveal {
+opacity: 0;
+transform: translateY(50px) scale(0.98);
+filter: blur(5px);
+transition: all 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.reveal.active {
+opacity: 1;
+transform: translateY(0) scale(1);
+filter: blur(0);
+}
+/* Ember Hover Effect */
+.ember-hover {
+transition: all 0.3s ease;
+}
+.ember-hover:hover {
+color: #E5C998;
+text-shadow: 0 0 10px rgba(220, 38, 38, 0.6), 0 0 20px rgba(255, 69, 0, 0.4);
+letter-spacing: 0.05em;
+}
+/* Selection */
+::selection {
+background: #8B0000;
+color: #E5C998;
+}
+/* Stone border effect */
+.border-stone {
+border: 1px solid rgba(194, 163, 112, 0.2);
+box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+}
+/* Enhanced Red Button (About Me) */
+.btn-crimson {
+    background: linear-gradient(to bottom, #8B0000, #4a0404);
+    border: 1px solid #ff4d4d;
+    box-shadow: 0 4px 15px rgba(139, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+.btn-crimson:hover {
+    filter: brightness(1.2);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(139, 0, 0, 0.6);
+}
+
+/* Gallery Button Style */
+.btn-outline-gold {
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(194, 163, 112, 0.3);
+    transition: all 0.3s ease;
+}
+.btn-outline-gold:hover {
+    background: rgba(194, 163, 112, 0.1);
+    border-color: #C2A370;
+    color: #E5C998;
+}
+
+/* Quote Styling */
+.hero-quote {
+    color: #a1a1aa; /* zinc-400 */
+    letter-spacing: 0.1em;
+    font-style: italic;
+    text-transform: uppercase;
+}
+</style>
+<link id="all-fonts-link-font-crimson-pro" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,200..900;1,200..900&amp;display=swap"><link id="all-fonts-link-font-cinzel" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&amp;display=swap"></head>
+<body x-data="{ mobileMenu: false }" class="bg-obsidian text-zinc-300 antialiased relative overflow-x-hidden font-sans">
+
+    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-stone-texture">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-zinc-900/50 via-obsidian to-black"></div>
+        
+        <div class="absolute -top-1/2 -left-1/2 w-[200%] h-[200%] bg-[radial-gradient(circle,_rgba(60,60,60,0.1)_0%,_transparent_70%)] animate-fog mix-blend-screen filter blur-3xl"></div>
+        <div class="absolute -bottom-1/2 -right-1/2 w-[200%] h-[200%] bg-[radial-gradient(circle,_rgba(139,0,0,0.08)_0%,_transparent_60%)] animate-fog-slow mix-blend-screen filter blur-3xl"></div>
+        
+        <div class="absolute top-1/4 left-1/4 w-2 h-2 bg-red-500 rounded-full blur-[2px] animate-pulse opacity-40"></div>
+        <div class="absolute bottom-1/3 right-1/4 w-3 h-3 bg-orange-600 rounded-full blur-[3px] animate-pulse opacity-30" style="animation-delay: 1s;"></div>
+        <div class="absolute top-2/3 left-1/3 w-1 h-1 bg-yellow-500 rounded-full blur-[1px] animate-pulse opacity-50" style="animation-delay: 2.5s;"></div>
+    </div>
+
+    <nav class="fixed top-0 w-full z-50 border-b border-gold/20 bg-black/80 backdrop-blur-md shadow-[0_4px_30px_rgba(0,0,0,0.9)] transition-all duration-300">
+        <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-gold/50 to-transparent"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0 cursor-pointer group flex items-center gap-2">
+                    <div class="w-8 h-8 bg-gradient-to-br from-crimson to-black border border-gold/40 rotate-45 flex items-center justify-center shadow-[0_0_15px_rgba(139,0,0,0.5)] group-hover:rotate-90 transition-transform duration-500">
+                        <div class="w-3 h-3 bg-gold -rotate-45"></div>
+                    </div>
+                    <span class="ml-3 group-hover:opacity-80 transition-opacity text-2xl font-bold font-serif text-gradient-gold tracking-widest uppercase">Joseppe</span>
+                </div>
+
+                <div class="hidden md:flex items-center space-x-12">
+                    <a href="#home" class="text-sm font-semibold font-serif uppercase tracking-widest text-zinc-400 ember-hover relative group">
+                        Home
+                        <span class="absolute -bottom-2 left-1/2 w-0 h-[2px] bg-crimson group-hover:w-full group-hover:left-0 transition-all duration-300"></span>
+                    </a>
+                    <a href="#about" class="text-sm font-semibold font-serif uppercase tracking-widest text-zinc-400 ember-hover relative group">
+                        About Me
+                        <span class="absolute -bottom-2 left-1/2 w-0 h-[2px] bg-crimson group-hover:w-full group-hover:left-0 transition-all duration-300"></span>
+                    </a>
+                    <a href="#educational-tour" class="text-sm font-semibold font-serif uppercase tracking-widest text-zinc-400 ember-hover relative group">
+                        Educational Tour
+                        <span class="absolute -bottom-2 left-1/2 w-0 h-[2px] bg-crimson group-hover:w-full group-hover:left-0 transition-all duration-300"></span>
+                    </a>
+                    <a href="#gallery" class="text-sm font-semibold font-serif uppercase tracking-widest text-zinc-400 ember-hover relative group">
+                        Gallery
+                        <span class="absolute -bottom-2 left-1/2 w-0 h-[2px] bg-crimson group-hover:w-full group-hover:left-0 transition-all duration-300"></span>
+                    </a>
+                </div>
+
+                <div class="hidden md:flex items-center gap-4">
+                    <div class="flex items-center gap-4 border-l border-white/10 pl-6">
+                        <a href="https://www.facebook.com/MokongTheGreaTLoveR" target="_blank" class="text-gold/60 hover:text-gold hover:drop-shadow-[0_0_5px_rgba(194,163,112,0.8)] transition-all duration-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" class="" style="" data-icon-set="lucide" data-lucide="facebook"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                        </a>
+                        <a href="https://www.instagram.com/joseppemark?fbclid=IwY2xjawOsHsRleHRuA2FlbQIxMABicmlkETFCNWl2U2s5YnZjM05MVGZhc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHkcsGgPgmSEa5vov9YfT46ZVaM8UiUmlebCvphhn3de5GjHSo03X2V0VpcZ3_aem_XIBNH0OZDM3_2f0_XtYUJw&brid=hUraOJJQKnlgZEWO3SdBNA" target="_blank" class="text-gold/60 hover:text-gold hover:drop-shadow-[0_0_5px_rgba(194,163,112,0.8)] transition-all duration-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" class="" style="" data-icon-set="lucide" data-lucide="instagram"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" class=""><rect width="20" height="20" x="2" y="2" rx="5" ry="5" class=""></rect><path d="M16 11.37A4 4 0 1 1 12.63 8A4 4 0 0 1 16 11.37m1.5-4.87h.01"></path></g></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="md:hidden flex items-center gap-4">
+                    <button @click="mobileMenu = !mobileMenu" class="p-2 text-gold hover:text-white transition-colors border border-gold/30 bg-black/50">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" class="" style="" data-icon-set="lucide" data-lucide="menu"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 5h16M4 12h16M4 19h16"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div x-show="mobileMenu" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 -translate-y-4" x-transition:enter-end="opacity-100 translate-y-0" x-transition:leave="transition ease-in duration-200" x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 -translate-y-4" class="md:hidden absolute w-full bg-obsidian border-b border-gold/20 shadow-2xl" style="display: none;">
+            <div class="px-4 pt-2 pb-6 space-y-2 font-serif">
+                <a href="#home" @click="mobileMenu = false" class="block px-3 py-3 text-lg text-gold/80 hover:bg-crimson/20 hover:text-gold hover:pl-6 transition-all border-l-2 border-transparent hover:border-crimson">Home</a>
+                <a href="#about" @click="mobileMenu = false" class="block px-3 py-3 text-lg text-gold/80 hover:bg-crimson/20 hover:text-gold hover:pl-6 transition-all border-l-2 border-transparent hover:border-crimson">About Me</a>
+                <a href="#educational-tour" @click="mobileMenu = false" class="block px-3 py-3 text-lg text-gold/80 hover:bg-crimson/20 hover:text-gold hover:pl-6 transition-all border-l-2 border-transparent hover:border-crimson">Educational Tour</a>
+                <a href="#gallery" @click="mobileMenu = false" class="block px-3 py-3 text-lg text-gold/80 hover:bg-crimson/20 hover:text-gold hover:pl-6 transition-all border-l-2 border-transparent hover:border-crimson">Gallery</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="min-h-screen flex z-10 pt-20 relative items-center justify-center overflow-hidden" id="home">
+    <div class="absolute inset-0 z-0 flex items-center justify-center pointer-events-none">
+        <div class="w-[600px] h-[600px] bg-crimson/10 rounded-full blur-[120px] opacity-50"></div>
+        <div class="absolute w-[400px] h-[400px] border border-white/5 rounded-full"></div>
+    </div>
+
+    <div class="flex flex-col text-center max-w-5xl mx-auto px-6 items-center relative z-10">
+        
+        <h1 class="text-7xl md:text-8xl lg:text-9xl font-serif font-black tracking-tighter mb-4 drop-shadow-2xl">
+            <span class="text-gradient-gold block">JOSEPPE</span>
+        </h1>
+        
+        <p class="hero-quote text-lg md:text-xl font-serif leading-relaxed max-w-3xl mb-12 animate-scale-in">
+            "Code is the magic that breathes life into the void. I craft digital artifacts of legend."
+        </p>
+        
+        <div class="flex flex-col sm:flex-row gap-5">
+            <a href="#about" class="btn-crimson px-10 py-4 flex items-center justify-center gap-3 rounded-sm group transition-all">
+                <span class="font-serif font-bold text-sm text-gold-light uppercase tracking-[0.2em]">
+                    About Me
+                </span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C2A370" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-1 transition-transform">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                </svg>
+            </a>
+            
+            <a href="#gallery" class="btn-outline-gold px-10 py-4 flex items-center justify-center rounded-sm transition-all">
+                <span class="font-serif font-bold text-sm text-zinc-400 uppercase tracking-[0.2em] group-hover:text-gold">
+                    View Gallery
+                </span>
+            </a>
+        </div>
+    </div>
+</section>
+
+    <section id="about" class="py-32 relative z-10 bg-gradient-to-b from-obsidian via-zinc-950 to-obsidian border-t border-b border-gold/10">
+        <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-crimson/50 to-transparent"></div>
+        <div class="absolute bottom-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-crimson/50 to-transparent"></div>
+
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                
+                <div class="relative group reveal">
+                    <div class="absolute inset-0 bg-gradient-to-br from-gold/30 to-crimson/30 rotate-3 opacity-50 blur-md group-hover:rotate-6 transition-transform duration-700"></div>
+                    <div class="relative bg-zinc-900 border-2 border-gold/40 aspect-[4/5] flex items-center justify-center shadow-[0_0_30px_rgba(0,0,0,0.8)] overflow-hidden">
+                        <div class="absolute top-0 left-0 w-8 h-8 border-t-2 border-l-2 border-gold"></div>
+                        <div class="absolute top-0 right-0 w-8 h-8 border-t-2 border-r-2 border-gold"></div>
+                        <div class="absolute bottom-0 left-0 w-8 h-8 border-b-2 border-l-2 border-gold"></div>
+                        <div class="absolute bottom-0 right-0 w-8 h-8 border-b-2 border-r-2 border-gold"></div>
+                        
+                        <img src="joseppe.jpeg" alt="Joseppe Hero Portrait" class="object-cover w-full h-full opacity-90 group-hover:scale-105 transition-transform duration-700">
+                        
+                        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_30%,#000_100%)] pointer-events-none"></div>
+                    </div>
+                </div>
+
+                <div class="reveal">
+                    <h2 class="text-4xl md:text-5xl font-serif font-bold tracking-tight mb-6 text-gradient-gold drop-shadow-lg">JOSEPPE ALINGALAN</h2>
+                    <div class="w-24 h-1 bg-gradient-to-r from-crimson to-transparent mb-8"></div>
+                    
+                    <p class="text-zinc-400 text-xl leading-relaxed mb-10 font-sans border-l-2 border-gold/20 pl-6 italic">
+                        "I bridge the mystical gap between design and engineering. Like an alchemist transmuting lead to gold, I transform raw code into seamless, high-performance digital artifacts."
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="p-6 bg-black/60 border border-gold/20 hover:border-gold/60 hover:bg-crimson/5 transition-all duration-300 group relative overflow-hidden">
+                            <div class="absolute top-0 right-0 p-2 opacity-20 group-hover:opacity-40 transition-opacity">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" class="text-blue-500" data-icon-set="lucide" data-lucide="brain"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"></path><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"></path></svg>
+                            </div>
+                            <h3 class="text-lg font-serif font-bold mb-1 text-gold group-hover:text-white">Intelligence</h3>
+                            <p class="text-sm text-zinc-500 font-serif uppercase tracking-wider">React • Tailwind • Node</p>
+                            <div class="mt-3 w-full h-1 bg-zinc-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-blue-600 w-[90%] shadow-[0_0_10px_rgba(37,99,235,0.8)]"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="p-6 bg-black/60 border border-gold/20 hover:border-gold/60 hover:bg-crimson/5 transition-all duration-300 group relative overflow-hidden">
+                            <div class="absolute top-0 right-0 p-2 opacity-20 group-hover:opacity-40 transition-opacity">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" class="text-green-500" data-icon-set="lucide" data-lucide="zap"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></polygon></svg>
+                            </div>
+                            <h3 class="text-lg font-serif font-bold mb-1 text-gold group-hover:text-white">Agility</h3>
+                            <p class="text-sm text-zinc-500 font-serif uppercase tracking-wider">Figma • Animation • UX</p>
+                            <div class="mt-3 w-full h-1 bg-zinc-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-green-600 w-[85%] shadow-[0_0_10px_rgba(22,163,74,0.8)]"></div>
+                            </div>
+                        </div>
+
+                         <div class="p-6 bg-black/60 border border-gold/20 hover:border-gold/60 hover:bg-crimson/5 transition-all duration-300 group relative overflow-hidden">
+                            <div class="absolute top-0 right-0 p-2 opacity-20 group-hover:opacity-40 transition-opacity">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" class="text-red-500" data-icon-set="lucide" data-lucide="shield"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                            </div>
+                            <h3 class="text-lg font-serif font-bold mb-1 text-gold group-hover:text-white">Strength</h3>
+                            <p class="text-sm text-zinc-500 font-serif uppercase tracking-wider">Backend • Security • DevOps</p>
+                            <div class="mt-3 w-full h-1 bg-zinc-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-red-600 w-[80%] shadow-[0_0_10px_rgba(220,38,38,0.8)]"></div>
+                            </div>
+                        </div>
+
+                         <div class="p-6 bg-black/60 border border-gold/20 hover:border-gold/60 hover:bg-crimson/5 transition-all duration-300 group relative overflow-hidden">
+                            <div class="absolute top-0 right-0 p-2 opacity-20 group-hover:opacity-40 transition-opacity">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" class="text-yellow-500" data-icon-set="lucide" data-lucide="crown"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"></path></svg>
+                            </div>
+                            <h3 class="text-lg font-serif font-bold mb-1 text-gold group-hover:text-white">Level 25</h3>
+                            <p class="text-sm text-zinc-500 font-serif uppercase tracking-wider">5+ Years Experience</p>
+                            <div class="mt-3 w-full h-1 bg-zinc-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-yellow-500 w-[100%] shadow-[0_0_10px_rgba(234,179,8,0.8)]"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="educational-tour" class="py-24 relative z-10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="mb-16 text-left reveal">
+                <h2 class="text-3xl md:text-4xl font-serif font-bold tracking-tight mb-2 text-gradient-gold">Educational Tour</h2>
+                <div class="w-16 h-1 bg-gradient-to-r from-crimson to-transparent mt-2"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 reveal">
+                
+                <div class="group relative flex flex-col items-center">
+                    <div class="w-full aspect-[4/3] rounded-3xl overflow-hidden border border-white/10 relative shadow-2xl bg-black">
+                        <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/8037f196-aed6-43a8-9936-1f8e1d5b1265_3840w.jpg?w=800&amp;q=80" alt="Rivan IT Cebu" class="object-cover w-full h-full transform transition duration-700 group-hover:scale-110 opacity-80 group-hover:opacity-100">
+                        <div class="absolute top-4 right-4 bg-white/10 backdrop-blur-md border border-white/20 p-1 rounded">
+                        </div>
+                    </div>
+                    <h3 class="mt-6 text-xl font-serif font-medium text-white tracking-wide group-hover:text-gold transition-colors">Rivan it cebu</h3>
+                </div>
+
+                <div class="group relative flex flex-col items-center">
+                    <div class="w-full aspect-[4/3] rounded-3xl overflow-hidden border border-white/10 relative shadow-2xl bg-black">
+                        <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/b9a2dcc7-0bcb-413b-8253-9b8c9691cfd5_3840w.jpg?w=800&amp;q=80" alt="UP in IT Cebu" class="object-cover w-full h-full transform transition duration-700 group-hover:scale-110 opacity-80 group-hover:opacity-100">
+                         <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                            <div class="w-16 h-16 bg-gold/90 rounded-full flex items-center justify-center text-black">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+                            </div>
+                        </div>
+                    </div>
+                    <h3 class="mt-6 text-xl font-serif font-medium text-white tracking-wide group-hover:text-gold transition-colors">UP in IT Cebu</h3>
+                </div>
+
+                <div class="group relative flex flex-col items-center">
+                    <div class="w-full aspect-[4/3] rounded-3xl overflow-hidden border border-white/10 relative shadow-2xl bg-black">
+                        <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/05e27edf-82f7-4296-911f-54ff4f46cec1_3840w.jpg?w=800&amp;q=80" alt="Dynata Philippines" class="object-cover w-full h-full transform transition duration-700 group-hover:scale-110 opacity-80 group-hover:opacity-100">
+                    </div>
+                    <h3 class="mt-6 text-xl font-serif font-medium text-white tracking-wide group-hover:text-gold transition-colors">Dynata Philippines Inc</h3>
+                </div>
+
+                <div class="group relative flex flex-col items-center">
+                    <div class="w-full aspect-[4/3] rounded-3xl overflow-hidden border border-white/10 relative shadow-2xl bg-white flex items-center justify-center">
+                        <div class="relative w-full h-full flex flex-col items-center justify-center p-8 bg-black">
+                             <div class="absolute inset-0 bg-stone-texture opacity-20"></div>
+                             <div class="w-32 h-32 rounded-full border-4 border-white flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-500">
+                                <div class="w-4 h-4 bg-white rounded-full"></div>
+                                <div class="absolute w-20 h-10 border-t-4 border-white rounded-t-full -mt-8"></div>
+                                <div class="absolute w-20 h-10 border-b-4 border-white rounded-b-full -mb-8"></div>
+                             </div>
+                             <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 border border-white/20 rounded-full animate-spin-slow"></div>
+                             <p class="text-xs tracking-[0.3em] font-serif mt-2">MATA INC</p>
+                        </div>
+                    </div>
+                    <h3 class="mt-6 text-xl font-serif font-medium text-white tracking-wide group-hover:text-gold transition-colors">MATA technologies</h3>
+                </div>
+
+                <div class="group relative flex flex-col items-center">
+                    <div class="w-full aspect-[4/3] rounded-3xl overflow-hidden border border-white/10 relative shadow-2xl bg-gradient-to-br from-blue-900 to-black flex items-center justify-center">
+                        <div class="relative z-10">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 24 24" class="text-yellow-400 drop-shadow-lg group-hover:scale-110 transition-transform duration-500" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg>
+                            <div class="absolute inset-0 bg-blue-500/20 blur-xl rounded-full"></div>
+                        </div>
+                        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-blue-500/10 to-transparent"></div>
+                    </div>
+                    <h3 class="mt-6 text-xl font-serif font-medium text-white tracking-wide group-hover:text-gold transition-colors">T.A.R.S.I.E.R. 117</h3>
+                </div>
+               <div x-data="{ 
+    isOpen: false, 
+    currentIndex: 0, 
+    timer: null,
+    progress: 0,
+    interval: 5000, // 5 seconds per slide
+    images: [
+        { src: 'Certificate.jpeg'},
+        { src: 'Journal1.jpeg'},
+        { src: 'Journal2.jpeg'},
+        { src: 'Journal3.jpeg'},
+        { src: 'Journal4.jpeg'},
+        { src: 'Journal5.jpeg'},
+    ],
+    startAutoPlay() {
+        this.stopAutoPlay();
+        this.progress = 0;
+        let startTime = Date.now();
+        
+        this.timer = setInterval(() => {
+            let elapsed = Date.now() - startTime;
+            this.progress = (elapsed / this.interval) * 100;
+            
+            if (elapsed >= this.interval) {
+                this.next();
+                startTime = Date.now();
+                this.progress = 0;
+            }
+        }, 50);
+    },
+    stopAutoPlay() {
+        clearInterval(this.timer);
+        this.progress = 0;
+    },
+    next() {
+        this.currentIndex = (this.currentIndex + 1) % this.images.length;
+        this.progress = 0;
+        this.startAutoPlay();
+    },
+    prev() {
+        this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
+        this.progress = 0;
+        this.startAutoPlay();
+    }
+}" class="relative">
+
+    <div @click="isOpen = true; startAutoPlay()" class="group relative flex flex-col items-center cursor-pointer">
+        <div class="w-full aspect-[4/3] rounded-3xl overflow-hidden border border-white/10 relative shadow-2xl bg-zinc-900">
+            <img src="Certificate.jpeg" class="object-cover w-full h-full transform transition duration-1000 group-hover:scale-110 opacity-70 group-hover:opacity-100">
+            <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-60"></div>
+            <div class="absolute bottom-6 left-6 text-left">
+            </div>
+        </div>
+        <h3 class="mt-6 text-xl font-serif font-medium text-white/80 group-hover:text-amber-400 transition-colors tracking-widest uppercase text-sm">Journals and certificate</h3>
+    </div>
+
+    <template x-teleport="body">
+        <div x-show="isOpen" 
+             x-transition:enter="transition ease-out duration-500"
+             x-transition:enter-start="opacity-0"
+             x-transition:enter-end="opacity-100"
+             x-transition:leave="transition ease-in duration-300"
+             class="fixed inset-0 z-[100] flex items-center justify-center bg-black/98 backdrop-blur-xl p-4">
+            
+            <button @click="isOpen = false; stopAutoPlay()" class="absolute top-8 right-8 z-[110] text-white/30 hover:text-amber-400 transition-all transform hover:rotate-90">
+                <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l18 18"/></svg>
+            </button>
+
+            <div class="relative w-full max-w-6xl aspect-[16/10] md:aspect-video rounded-2xl overflow-hidden bg-black shadow-[0_0_50px_rgba(0,0,0,0.5)] border border-white/5"
+                 @mouseenter="stopAutoPlay()" 
+                 @mouseleave="startAutoPlay()">
+                
+                <div class="flex h-full transition-transform duration-1000 cubic-bezier(0.4, 0, 0.2, 1)" 
+                     :style="`transform: translateX(-${currentIndex * 100}%)`" >
+                    <template x-for="(item, index) in images" :key="index">
+                        <div class="min-w-full h-full relative flex items-center justify-center">
+                            <img :src="item.src" class="max-h-full max-w-full object-contain p-4 md:p-12">
+                            
+                            <div class="absolute bottom-12 left-12 right-12 text-center md:text-left pointer-events-none">
+                                <h4 x-text="item.title" class="text-white text-2xl md:text-4xl font-serif mb-2" 
+                                    x-show="currentIndex === index" x-transition:enter="transition delay-300 duration-700 transform translate-y-4 opacity-0" x-transition:enter-end="translate-y-0 opacity-100"></h4>
+                                <p x-text="item.desc" class="text-amber-400/80 tracking-widest text-xs uppercase"
+                                   x-show="currentIndex === index" x-transition:enter="transition delay-500 duration-700 transform translate-y-4 opacity-0" x-transition:enter-end="translate-y-0 opacity-100"></p>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+
+                <div class="absolute bottom-0 left-0 h-1 bg-white/10 w-full">
+                    <div class="h-full bg-amber-400 transition-all duration-50 linear" :style="`width: ${progress}%` text-shadow: 0 0 10px #fbbf24"></div>
+                </div>
+
+                <div class="absolute inset-y-0 left-0 flex items-center px-4">
+                    <button @click="prev()" class="p-3 rounded-full bg-black/20 hover:bg-amber-400 hover:text-black transition-all text-white backdrop-blur-md border border-white/10 group">
+                        <svg class="w-6 h-6 transform group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                    </button>
+                </div>
+                <div class="absolute inset-y-0 right-0 flex items-center px-4">
+                    <button @click="next()" class="p-3 rounded-full bg-black/20 hover:bg-amber-400 hover:text-black transition-all text-white backdrop-blur-md border border-white/10 group">
+                        <svg class="w-6 h-6 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </template>
+</div>
+
+<script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+                </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="py-24 relative z-10 bg-black/40">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="mb-16 text-center reveal">
+                <h2 class="text-4xl md:text-5xl font-serif font-bold tracking-tight mb-4 text-gradient-crimson drop-shadow-[0_2px_10px_rgba(139,0,0,0.5)]">Hall of Artifacts</h2>
+                <p class="text-zinc-400 max-w-2xl mx-auto font-sans italic text-lg">Documented visual records of the journey.</p>
+            </div>
+
+            <div x-data="{ 
+                scroll() { 
+                    $refs.container.scrollBy({ left: $refs.container.offsetWidth / 1.5, behavior: 'smooth' }); 
+                }, 
+                scrollBack() { 
+                    $refs.container.scrollBy({ left: -$refs.container.offsetWidth / 1.5, behavior: 'smooth' }); 
+                } 
+            }" class="relative group reveal">
+                
+                <button @click="scrollBack" class="absolute left-0 top-1/2 -translate-y-1/2 z-20 p-3 bg-black/80 border border-gold/40 text-gold rounded-full hover:bg-gold hover:text-black transition-all opacity-0 group-hover:opacity-100 hidden md:flex items-center justify-center -ml-4 shadow-[0_0_20px_rgba(0,0,0,0.8)]">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>
+                </button>
+
+                <button @click="scroll" class="absolute right-0 top-1/2 -translate-y-1/2 z-20 p-3 bg-black/80 border border-gold/40 text-gold rounded-full hover:bg-gold hover:text-black transition-all opacity-0 group-hover:opacity-100 hidden md:flex items-center justify-center -mr-4 shadow-[0_0_20px_rgba(0,0,0,0.8)]">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+                </button>
+
+                <div x-ref="container" class="flex gap-6 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-8 px-2">
+                    
+                    <div class="min-w-[85%] md:min-w-[45%] lg:min-w-[35%] h-80 relative snap-center border border-gold/20 bg-black rounded-2xl overflow-hidden shadow-lg group/item transition-all hover:border-gold/50">
+                        <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/f33275ba-0d2b-4f50-832d-9357983270a8_1600w.jpg?w=800&amp;q=80" alt="Group Study" class="object-cover w-full h-full opacity-80 group-hover/item:opacity-100 transition-opacity duration-500">
+                        <div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black via-black/80 to-transparent">
+                            <span class="text-xs font-serif text-gold uppercase tracking-widest">The Guild</span>
+                        </div>
+                    </div>
+
+                    <div class="min-w-[85%] md:min-w-[45%] lg:min-w-[35%] h-80 relative snap-center border border-gold/20 bg-black rounded-2xl overflow-hidden shadow-lg group/item transition-all hover:border-gold/50">
+                        <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/35170a0d-5128-494d-b9b0-3b4be0378f1a_1600w.jpg?w=800&amp;q=80" alt="Campus Landmark" class="object-cover w-full h-full opacity-80 group-hover/item:opacity-100 transition-opacity duration-500">
+                        <div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black via-black/80 to-transparent">
+                            <span class="text-xs font-serif text-gold uppercase tracking-widest">Monuments of Knowledge</span>
+                        </div>
+                    </div>
+
+                    <div class="min-w-[85%] md:min-w-[45%] lg:min-w-[35%] h-80 relative snap-center border border-gold/20 bg-black rounded-2xl overflow-hidden shadow-lg group/item transition-all hover:border-gold/50">
+                        <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/4b6c4237-307c-4f75-9697-b51f234859e8_1600w.jpg" alt="City Lights" class="object-cover w-full h-full opacity-80 group-hover/item:opacity-100 transition-opacity duration-500">
+                        <div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black via-black/80 to-transparent">
+                            <span class="text-xs font-serif text-gold uppercase tracking-widest">Urban Expedition</span>
+                        </div>
+                    </div>
+
+                    <div class="min-w-[85%] md:min-w-[45%] lg:min-w-[35%] h-80 relative snap-center border border-gold/20 bg-black rounded-2xl overflow-hidden shadow-lg group/item transition-all hover:border-gold/50">
+                        <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/4b896570-ffc7-4071-aaf9-6a70b1152b23_1600w.jpg?w=800&amp;q=80" alt="Transit" class="object-cover w-full h-full opacity-80 group-hover/item:opacity-100 transition-opacity duration-500">
+                        <div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black via-black/80 to-transparent">
+                            <span class="text-xs font-serif text-gold uppercase tracking-widest">In Transit</span>
+                        </div>
+                    </div>
+
+                    <div class="min-w-[85%] md:min-w-[45%] lg:min-w-[35%] h-80 relative snap-center border border-gold/20 bg-black rounded-2xl overflow-hidden shadow-lg group/item transition-all hover:border-gold/50">
+                        <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/f29c3db1-141b-474e-80bd-61247b3490d9_1600w.jpg?w=800&amp;q=80" alt="Friends" class="object-cover w-full h-full opacity-80 group-hover/item:opacity-100 transition-opacity duration-500">
+                        <div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black via-black/80 to-transparent">
+                            <span class="text-xs font-serif text-gold uppercase tracking-widest">Allied Forces</span>
+                        </div>
+                    </div>
+
+                    <div class="min-w-[85%] md:min-w-[45%] lg:min-w-[35%] h-80 relative snap-center border border-gold/20 bg-black rounded-2xl overflow-hidden shadow-lg group/item transition-all hover:border-gold/50">
+                        <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/a59a08a1-85e9-4777-b4ae-e76fdcca8783_1600w.jpg?w=800&amp;q=80" alt="Bridge" class="object-cover w-full h-full opacity-80 group-hover/item:opacity-100 transition-opacity duration-500">
+                        <div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black via-black/80 to-transparent">
+                            <span class="text-xs font-serif text-gold uppercase tracking-widest">Crossing Paths</span>
+                        </div>
+                    </div>
+
+                    <div class="min-w-[85%] md:min-w-[45%] lg:min-w-[35%] h-80 relative snap-center border border-gold/20 bg-black rounded-2xl overflow-hidden shadow-lg group/item transition-all hover:border-gold/50">
+                        <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/d65c22d9-de4a-41bc-add9-7a7d13b8e9e6_1600w.jpg?w=800&amp;q=80" alt="Nature" class="object-cover w-full h-full opacity-80 group-hover/item:opacity-100 transition-opacity duration-500">
+                        <div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black via-black/80 to-transparent">
+                            <span class="text-xs font-serif text-gold uppercase tracking-widest">Uncharted Lands</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            </div>
+    </section>
+
+    <section class="py-32 bg-gradient-to-t from-obsidian via-zinc-950 to-black relative z-10 border-t border-gold/10">
+        <div class="max-w-3xl mx-auto px-6">
+            <div class="text-center mb-12 reveal">
+                <div class="inline-block mb-4 p-3 rounded-full bg-crimson/10 border border-crimson/30 animate-pulse-glow">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="text-crimson" style="" data-icon-set="lucide" data-lucide="scroll"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 2h11v20H8z"></path><path d="M19 2v20"></path><path d="M8 21.4c-3.6 1.4-5.6-2-5.6-2"></path></svg>
+                </div>
+                <h2 class="text-4xl font-serif font-bold tracking-tight mb-4 text-gradient-gold">Send a Courier</h2>
+                <p class="text-zinc-400 font-sans italic">The ancients await your correspondence.</p>
+            </div>
+
+            <form class="space-y-8 reveal bg-black/40 p-10 border border-gold/20 shadow-[0_0_50px_rgba(0,0,0,0.5)] relative">
+                <div class="absolute top-0 left-0 w-4 h-4 border-t border-l border-gold"></div>
+                <div class="absolute top-0 right-0 w-4 h-4 border-t border-r border-gold"></div>
+                <div class="absolute bottom-0 left-0 w-4 h-4 border-b border-l border-gold"></div>
+                <div class="absolute bottom-0 right-0 w-4 h-4 border-b border-r border-gold"></div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="group">
+                        <label for="name" class="block text-xs font-serif font-bold text-gold/70 uppercase tracking-widest mb-3">Hero Name</label>
+                        <input type="text" id="name" class="w-full bg-[#050505] border border-zinc-800 rounded-none px-4 py-4 text-gold focus:outline-none focus:border-crimson focus:shadow-[0_0_15px_rgba(220,38,38,0.3)] transition-all duration-300 placeholder-zinc-800 font-serif" placeholder="Davion the Dragon Knight">
+                    </div>
+                    <div class="group">
+                        <label for="email" class="block text-xs font-serif font-bold text-gold/70 uppercase tracking-widest mb-3">Spirit Link (Email)</label>
+                        <input type="email" id="email" class="w-full bg-[#050505] border border-zinc-800 rounded-none px-4 py-4 text-gold focus:outline-none focus:border-crimson focus:shadow-[0_0_15px_rgba(220,38,38,0.3)] transition-all duration-300 placeholder-zinc-800 font-serif" placeholder="davion@dragonhold.com">
+                    </div>
+                </div>
+                
+                <div class="group">
+                    <label for="message" class="block text-xs font-serif font-bold text-gold/70 uppercase tracking-widest mb-3">Inscription</label>
+                    <textarea id="message" rows="5" class="w-full bg-[#050505] border border-zinc-800 rounded-none px-4 py-4 text-gold focus:outline-none focus:border-crimson focus:shadow-[0_0_15px_rgba(220,38,38,0.3)] transition-all duration-300 resize-none placeholder-zinc-800 font-serif" placeholder="Speak your mind..."></textarea>
+                </div>
+
+                <div class="text-center pt-4">
+                    <button type="button" class="relative overflow-hidden group w-full md:w-auto px-12 py-4 bg-gradient-to-b from-red-900 to-black border border-red-700 hover:border-gold transition-all duration-300 shadow-lg">
+                        <span class="relative z-10 flex items-center justify-center gap-3 font-serif font-bold text-gold uppercase tracking-widest group-hover:text-white transition-colors">
+                            Dispatch
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" class="" style="" data-icon-set="lucide" data-lucide="send"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11zm7.318-19.539l-10.94 10.939" class=""></path></svg>
+                        </span>
+                        <div class="absolute inset-0 bg-crimson/40 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <footer class="z-10 bg-black border-gold/10 border-t pt-16 pb-12 relative">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-8">
+            <div class="text-center md:text-left">
+                <div class="flex items-center gap-2 justify-center md:justify-start mb-2">
+                    <div class="w-2 h-2 bg-crimson rotate-45"></div>
+                    <span class="text-gold uppercase text-xl font-bold tracking-widest font-serif">Joseppe<span class="text-zinc-600">.</span></span>
+                </div>
+                <p class="text-xs text-zinc-600 font-serif tracking-wide">© 2025 Ancient Archives. Forged in the dark.</p>
+            </div>
+            
+            
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const reveals = document.querySelectorAll('.reveal');
+
+            const revealOnScroll = () => {
+                const windowHeight = window.innerHeight;
+                const elementVisible = 100;
+
+                reveals.forEach((reveal) => {
+                    const elementTop = reveal.getBoundingClientRect().top;
+                    if (elementTop < windowHeight - elementVisible) {
+                        reveal.classList.add('active');
+                    }
+                });
+            };
+
+            window.addEventListener('scroll', revealOnScroll);
+            revealOnScroll(); // Trigger once on load
+        });
+    </script>
+
+</body></html>
